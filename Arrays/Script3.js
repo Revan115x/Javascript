@@ -23,9 +23,7 @@ function mostrar() {
 
     let codigo = "<table>";
     let total = 0;
-
-    for (let i = 0; i < salas.length; i++) {
-        codigo += "<tr>";
+    codigo += "<tr>";
         codigo += "<tr>";
         codigo += "<td></td>";
         codigo += "<td>Lunes</td>";
@@ -35,6 +33,8 @@ function mostrar() {
         codigo += "<td>Viernes</td>";
         codigo += "<td>Total</td>";
         codigo += "</tr>";
+
+    for (let i = 0; i < salas.length; i++) {
 
         codigo += "<tr>";
         codigo += "<td>Sala " + (i + 1) + "</td>";
