@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Array bidimensional y tabla HTML</title>
+</head>
+<body>
+    <h1>Tabla creada desde un array bidimensional</h1>
+    <div id="div1"></div>
+
+    <script>
+        // PASO 1. Definir una tabla de 3 filas y 5 columnas.
+        const fil = 3;
+        const col = 5;
+        const tabla = new Array(fil);
+
+        for (let i = 0; i < fil; i++) {
+            tabla[i] = new Array(col);
+        }
+
+        // PASO 2. Cargar los números del 1 al 15.
+        let n = 1;
+
+        for (let i = 0; i < fil; i++) {
+            for (let j = 0; j < col; j++) {
+                tabla[i][j] = n;
+                n++;
+            }
+        }
+
+        // PASO 3. Construir el HTML de la tabla.
+        let codigo = '<table border="1">';
+
+        for (let i = 0; i < fil; i++) {
+            codigo += '<tr>';
+
+            for (let j = 0; j < col; j++) {
+                codigo += '<td>' + tabla[i][j] + '</td>';
+            }
+
+            codigo += '</tr>';
+        }
+
+        codigo += '</table>';
+
+        // Mostrar la tabla dentro del div.
+        document.getElementById('div1').innerHTML = codigo;
+    </script>
+</body>
+</html>

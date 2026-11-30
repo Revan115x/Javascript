@@ -1,0 +1,634 @@
+# 07 ARRAYS — JavaScript (DAW2)
+
+**Asignatura:** Desarrollo Web en Entorno Cliente  
+**Fuente principal:** apuntes del profesor «07 ARRAYS», curso 2024-2025.
+
+## Índice
+1. Qué es un array
+2. Declarar y crear arrays
+3. Acceder y modificar elementos
+4. `length` (longitud)
+5. Arrays con distintos tipos de datos
+6. Arrays multidimensionales
+7. Recorrer arrays: `for` y `forEach()`
+8. Métodos de Array
+   - `concat()`, `join()`
+   - `indexOf()`, `lastIndexOf()`
+   - `shift()`, `pop()`, `unshift()`, `push()`
+   - `reverse()`, `sort()`
+   - `slice()`, `splice()`
+9. Arrays bidimensionales y tablas HTML
+10. Chuleta rápida
+11. Observaciones sobre el material
+
+---
+
+## 1. Qué es un array
+
+Un **array** es una lista que permite guardar varios datos dentro de una misma variable. Se accede a cada elemento mediante un **índice**.
+
+- El primer elemento está en el índice `0`.
+- El segundo elemento está en el índice `1`.
+- El tercero está en el índice `2`.
+- El último índice válido es `length - 1`.
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+```
+
+| Índice | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Valor | 'a' | 'e' | 'i' | 'o' | 'u' |
+
+**¿Para qué sirve?** Para guardar y recorrer una colección de valores relacionados, por ejemplo nombres, notas, precios o productos.
+
+## 2. Declarar y crear arrays
+
+### 2.1. Notación literal (la más sencilla y utilizada)
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+const otros = [];
+const numeros = [10, 29, 12, 80];
+```
+
+Los corchetes `[]` crean el array. Dentro se escriben los elementos separados por comas.
+
+### 2.2. Constructor `Array`
+
+```js
+const numeros = new Array(10, 20, 35);
+const otrosNumeros = new Array();
+```
+
+También crea arrays, pero en estos apuntes se prioriza la notación literal por ser más sencilla.
+
+**Cuidado:** `new Array(3)` crea un array con longitud 3 y huecos sin valores asignados. En cambio, `new Array(3, 5)` crea un array con dos elementos: `3` y `5`.
+
+### 2.3. ¿Por qué se utiliza `const`?
+
+El profesor recomienda `const` cuando no queremos reasignar la variable a otro array. Aunque la variable sea `const`, sí podemos cambiar los elementos del array.
+
+```js
+const vocales = ['a', 'e', 'i'];
+vocales[0] = 'o';       // Permitido
+// vocales = ['u'];     // No permitido: reasignación
+```
+
+Usa `let` si necesitas reasignar la variable a otro array más adelante.
+
+## 3. Acceder y modificar elementos
+
+Se utiliza el nombre del array seguido del índice entre corchetes.
+
+```js
+const frutas = ['pera', 'manzana', 'plátano'];
+
+document.write(frutas[0]); // pera
+document.write(frutas[2]); // plátano
+
+frutas[1] = 'naranja';     // Sustituye manzana
+document.write(frutas[1]); // naranja
+```
+
+Si se consulta una posición que no contiene un elemento, el resultado es `undefined`.
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+document.write(vocales[5]); // undefined
+```
+
+### Crear un array vacío y rellenarlo después
+
+```js
+let letras = [];
+letras[2] = 'c';
+letras[4] = 'e';
+```
+
+Al mostrar las posiciones intermedias, aparecerá `undefined` porque no se les ha asignado un valor.
+
+## 4. Longitud: `length`
+
+`length` indica la longitud del array. Se consulta así:
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+alert(vocales.length); // 5
+```
+
+No confundas longitud con el último índice:
+- Longitud: `5`.
+- Índices existentes: `0`, `1`, `2`, `3`, `4`.
+- Último índice: `length - 1`, es decir, `4`.
+
+### 4.1. Recorrer usando `length`
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+
+for (let i = 0; i < vocales.length; i++) {
+    document.write(vocales[i] + '<br>');
+}
+```
+
+Resultado:
+```text
+a
+e
+i
+o
+u
+```
+
+Es preferible usar `i < vocales.length` para no intentar leer una posición posterior al último elemento.
+
+### 4.2. La longitud puede aumentar
+
+Si asignamos un valor a una posición que está más allá del final, el array amplía su longitud.
+
+```js
+let letras = [];
+letras[2] = 'a';
+letras[4] = 'b';
+
+document.write(letras.length); // 5
+```
+
+Las posiciones 0, 1 y 3 no tienen valor asignado.
+
+### 4.3. Reducir la longitud
+
+Si asignamos un número menor a `length`, se eliminan los elementos que quedan fuera de esa longitud.
+
+```js
+let letras = ['a', 'b', 'c', 'd', 'e'];
+letras.length = 3;
+
+document.write(letras); // a,b,c
+document.write(letras.length); // 3
+```
+
+**Importante:** aumentar `length` crea posiciones sin valor asignado; reducirla elimina los elementos que quedan fuera.
+
+## 5. Arrays con distintos tipos de datos
+
+En un mismo array se pueden mezclar números, cadenas y booleanos.
+
+```js
+const datos = [5, 'patata', true];
+
+for (let i = 0; i < datos.length; i++) {
+    document.write(typeof datos[i] + '<br>');
+}
+```
+
+Resultado:
+```text
+number
+string
+boolean
+```
+
+`typeof` permite consultar el tipo de dato de un elemento.
+
+## 6. Arrays multidimensionales
+
+Un array multidimensional es un array que contiene otros arrays como elementos.
+
+```js
+const tabla = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+];
+```
+
+Para acceder a un elemento se utilizan dos índices:
+- `tabla[0]`: primera fila completa.
+- `tabla[0][1]`: elemento de la primera fila y segunda columna; vale `2`.
+- `tabla[2][2]`: tercera fila y tercera columna; vale `9`.
+
+### Recorrer con dos bucles `for`
+
+```js
+for (let i = 0; i < tabla.length; i++) {
+    for (let j = 0; j < tabla[i].length; j++) {
+        document.write(tabla[i][j] + ' ');
+    }
+    document.write('<br>');
+}
+```
+
+Resultado:
+```text
+1 2 3
+4 5 6
+7 8 9
+```
+
+El primer bucle recorre las filas. El segundo recorre las columnas de cada fila.
+
+## 7. Recorrer arrays
+
+### 7.1. Con `for`
+
+Es el recorrido que permite controlar el índice y resulta útil cuando necesitamos conocer la posición.
+
+```js
+const nombres = ['Ana', 'Luis', 'Eva'];
+
+for (let i = 0; i < nombres.length; i++) {
+    document.write(i + ': ' + nombres[i] + '<br>');
+}
+```
+
+Resultado:
+```text
+0: Ana
+1: Luis
+2: Eva
+```
+
+### 7.2. Con `forEach()`
+
+`forEach()` ejecuta una función una vez por cada elemento del array.
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+
+vocales.forEach(function(valor, indice, array) {
+    document.write(indice + ' - ' + valor + '<br>');
+});
+```
+
+Parámetros de la función:
+- `valor`: elemento que se está recorriendo.
+- `indice`: posición del elemento.
+- `array`: array completo que se está recorriendo.
+
+Se pueden utilizar solo los parámetros que necesitemos. Por ejemplo:
+
+```js
+vocales.forEach(function(valor) {
+    document.write(valor + '<br>');
+});
+```
+
+También se puede llamar a una función definida aparte, como en el ejemplo del profesor:
+
+```js
+let texto = '';
+
+function imprimir(valor, indice, array) {
+    texto += valor + '<br>';
+}
+
+vocales.forEach(imprimir);
+document.getElementById('demo').innerHTML = texto;
+```
+
+## 8. Métodos más importantes de Array
+
+Partimos de estos arrays en los ejemplos:
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+const letras = ['a', 'b', 'c'];
+```
+
+### 8.1. `concat(array)`
+
+Une los elementos de dos arrays y devuelve un **nuevo array**. No modifica los arrays originales.
+
+```js
+const todas = vocales.concat(letras);
+alert(todas); // a,e,i,o,u,a,b,c
+```
+
+### 8.2. `join(separador)`
+
+Devuelve una cadena de texto con los elementos separados por el separador indicado.
+
+```js
+alert(vocales.join(' * ')); // a * e * i * o * u
+alert(vocales.join('-'));   // a-e-i-o-u
+```
+
+Sin separador, `join()` utiliza una coma.
+
+**Relación con `split()`:** `join()` une elementos de un array en una cadena; `split()` es un método de String que divide una cadena y devuelve un array.
+
+### 8.3. `indexOf(elemento, inicio)`
+
+Busca un elemento desde la izquierda y devuelve su índice. Si no lo encuentra, devuelve `-1`.
+
+```js
+const letras = ['a', 'e', 'i', 'o', 'u'];
+
+alert(letras.indexOf('o'));    // 3
+alert(letras.indexOf('x'));    // -1
+alert(letras.indexOf('o', 4)); // -1: empieza a buscar desde el índice 4
+```
+
+El segundo parámetro es opcional. Si se omite, empieza en el índice `0`.
+
+### 8.4. `lastIndexOf(elemento, inicio)`
+
+Busca desde la derecha y devuelve el índice de la última aparición encontrada. Si no existe, devuelve `-1`.
+
+```js
+const letras = ['a', 'e', 'a', 'o', 'a'];
+
+alert(letras.lastIndexOf('a')); // 4
+alert(letras.lastIndexOf('e')); // 1
+alert(letras.lastIndexOf('x')); // -1
+```
+
+### 8.5. `shift()`
+
+Elimina el primer elemento y lo devuelve. Modifica el array original.
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+
+let eliminado = vocales.shift();
+
+alert(eliminado); // a
+alert(vocales);   // e,i,o,u
+alert(vocales.length); // 4
+```
+
+### 8.6. `pop()`
+
+Elimina el último elemento y lo devuelve. Modifica el array original.
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+
+let eliminado = vocales.pop();
+
+alert(eliminado); // u
+alert(vocales);   // a,e,i,o
+```
+
+### 8.7. `unshift(elemento, ...)`
+
+Añade uno o varios elementos al principio. Devuelve la nueva longitud.
+
+```js
+const vocales = ['i', 'o', 'u'];
+
+let longitud = vocales.unshift('a', 'e');
+
+alert(longitud); // 5
+alert(vocales);  // a,e,i,o,u
+```
+
+### 8.8. `push(elemento, ...)`
+
+Añade uno o varios elementos al final. Devuelve la nueva longitud.
+
+```js
+const vocales = ['a', 'e', 'i'];
+
+let longitud = vocales.push('o', 'u');
+
+alert(longitud); // 5
+alert(vocales);  // a,e,i,o,u
+```
+
+### 8.9. `reverse()`
+
+Invierte el orden de los elementos y modifica el array original.
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+
+vocales.reverse();
+
+alert(vocales); // u,o,i,e,a
+```
+
+### 8.10. `sort()`
+
+Ordena los elementos y modifica el array original. Sin función de comparación, ordena como texto (orden alfanumérico).
+
+```js
+const letras = ['e', 'a', 'u', 'b', 'i'];
+letras.sort();
+
+alert(letras); // a,b,e,i,u
+```
+
+**Ordenar números:** el orden predeterminado puede dar resultados inesperados porque compara como texto.
+
+```js
+const numeros = [1, 22, 100, 300, 45, 33];
+
+numeros.sort();
+alert(numeros); // 1,100,22,300,33,45
+```
+
+Para ordenar numéricamente se pasa una función de comparación:
+
+```js
+const numeros = [1, 22, 100, 300, 45, 33];
+
+// Ascendente: de menor a mayor
+numeros.sort(function(a, b) {
+    return a - b;
+});
+alert(numeros); // 1,22,33,45,100,300
+```
+
+```js
+const numeros = [1, 22, 100, 300, 45, 33];
+
+// Descendente: de mayor a menor
+numeros.sort(function(a, b) {
+    return b - a;
+});
+alert(numeros); // 300,100,45,33,22,1
+```
+
+### 8.11. `slice(inicio, fin)`
+
+Devuelve un nuevo array con una parte del original:
+- `inicio` está incluido.
+- `fin` está excluido.
+- Si no se indica `fin`, copia hasta el final.
+
+No modifica el array original.
+
+```js
+const letras = ['a', 'b', 'c', 'd', 'e', 'f'];
+
+const parte = letras.slice(2, 5);
+
+alert(parte);  // c,d,e
+alert(letras); // a,b,c,d,e,f
+```
+
+### 8.12. `splice(inicio, eliminar, elemento1, ...)`
+
+Permite eliminar elementos, insertar elementos o sustituir unos por otros. **Modifica el array original.**
+
+Parámetros:
+- `inicio`: posición desde la que se empieza.
+- `eliminar`: cantidad de elementos que se eliminan.
+- `elemento1, ...`: valores que se insertan en esa posición.
+
+**Eliminar elementos:**
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+
+const borrados = vocales.splice(1, 2);
+
+alert(borrados); // e,i
+alert(vocales);  // a,o,u
+```
+
+**Insertar sin eliminar:** se indica `0` como cantidad a eliminar.
+
+```js
+const vocales = ['a', 'e', 'o', 'u'];
+
+vocales.splice(2, 0, 'i');
+
+alert(vocales); // a,e,i,o,u
+```
+
+**Sustituir elementos:**
+
+```js
+const vocales = ['a', 'e', 'i', 'o', 'u'];
+
+const borrados = vocales.splice(3, 2, 'x', 'y');
+
+alert(borrados); // o,u
+alert(vocales);  // a,e,i,x,y
+```
+
+Si se utiliza para insertar, el array de elementos eliminados estará vacío.
+
+## 9. Arrays bidimensionales y tablas HTML
+
+En el material del profesor se propone seguir tres pasos:
+
+1. Definir la tabla.
+2. Cargar los datos.
+3. Construir el código HTML para mostrar los datos.
+
+### Ejemplo: tabla de 3 filas y 5 columnas
+
+**Paso 1. Definir la tabla**
+
+```js
+const fil = 3;
+const col = 5;
+const tabla = new Array(fil);
+
+for (let i = 0; i < fil; i++) {
+    tabla[i] = new Array(col);
+}
+```
+
+Se crea primero el array de filas y después un array para las columnas de cada fila.
+
+**Paso 2. Cargar los números del 1 al 15**
+
+```js
+let n = 1;
+
+for (let i = 0; i < fil; i++) {
+    for (let j = 0; j < col; j++) {
+        tabla[i][j] = n;
+        n++;
+    }
+}
+```
+
+La tabla queda así:
+
+```text
+1   2   3   4   5
+6   7   8   9   10
+11  12  13  14  15
+```
+
+**Paso 3. Construir la tabla HTML y mostrarla en un `div`**
+
+```js
+let codigo = '<table border="1">';
+
+for (let i = 0; i < fil; i++) {
+    codigo += '<tr>';
+
+    for (let j = 0; j < col; j++) {
+        codigo += '<td>' + tabla[i][j] + '</td>';
+    }
+
+    codigo += '</tr>';
+}
+
+codigo += '</table>';
+
+document.getElementById('div1').innerHTML = codigo;
+```
+
+En el HTML debe existir un elemento con `id="div1"`:
+
+```html
+<div id="div1"></div>
+```
+
+El resultado será una tabla HTML de tres filas y cinco columnas con los números del 1 al 15.
+
+## 10. Chuleta rápida
+
+| Necesito… | Utilizo… |
+|---|---|
+| Crear un array | `const datos = [];` |
+| Consultar un elemento | `datos[0]` |
+| Cambiar un elemento | `datos[0] = 'nuevo';` |
+| Saber cuántos elementos hay | `datos.length` |
+| Recorrer con índice | `for (let i = 0; i < datos.length; i++)` |
+| Recorrer con función | `datos.forEach(function(valor) {})` |
+| Unir arrays | `array1.concat(array2)` |
+| Convertir a texto con separador | `datos.join('-')` |
+| Buscar desde la izquierda | `datos.indexOf('x')` |
+| Buscar desde la derecha | `datos.lastIndexOf('x')` |
+| Eliminar el primero | `datos.shift()` |
+| Eliminar el último | `datos.pop()` |
+| Añadir al principio | `datos.unshift('x')` |
+| Añadir al final | `datos.push('x')` |
+| Invertir | `datos.reverse()` |
+| Ordenar | `datos.sort()` |
+| Copiar una parte | `datos.slice(1, 3)` |
+| Insertar/eliminar/sustituir | `datos.splice(1, 2, 'x')` |
+| Acceder a una tabla | `tabla[fila][columna]` |
+
+### Métodos que modifican el array original
+
+- `shift()`, `pop()`, `unshift()`, `push()`
+- `reverse()`, `sort()`, `splice()`
+
+### Métodos que devuelven un resultado sin modificar el array original
+
+- `concat()`, `slice()`, `join()`, `indexOf()`, `lastIndexOf()`
+
+**Recuerda:** `join()` devuelve una cadena, los métodos de búsqueda devuelven un índice (o `-1`) y `push()` / `unshift()` devuelven la nueva longitud.
+
+## 11. Observaciones sobre el material del profesor
+
+Estas observaciones aclaran erratas o detalles de escritura del PDF sin cambiar su contenido:
+
+1. En la página 4, el segundo bucle del ejemplo de matriz debe escribirse como `for (let j = 0; j < 3; j++)`; la forma `for let (...)` que aparece en el texto extraído es una errata.
+2. En la página 7, el contador `n` se incrementa, por lo que debe declararse con `let`, no con `const`. En el ejemplo de estos apuntes se usa `let n = 1`.
+3. En los ejemplos de `splice()`, el método devuelve los elementos eliminados. Cuando solo insertamos (`eliminar = 0`), no se elimina ningún elemento.
+4. En la página 2 se describe `length` como capacidad. Para el uso práctico de los ejemplos, interprétalo como la longitud actual del array, que cambia al asignar posiciones o modificar `length`.
+
+**Contenido del profesor:** declaración, acceso, longitud, tipos mezclados, arrays multidimensionales, `forEach`, métodos de Array y construcción de tablas HTML.  
+**Ampliación:** las comparaciones de qué métodos modifican el array y cuáles devuelven un resultado se añaden como resumen práctico para estudiar.
