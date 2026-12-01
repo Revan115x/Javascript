@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>innerHTML</title></head>
+<body>
+<div id="resultado">Texto inicial</div>
+<button onclick="sustituir()">Sustituir</button>
+<button onclick="anadir()">Añadir</button>
+<button onclick="leer()">Leer</button>
+<script>
+const resultado = document.getElementById('resultado');
+function sustituir() {
+    resultado.innerHTML = '<p>Contenido nuevo</p>'; // Sustituye
+}
+function anadir() {
+    resultado.innerHTML += '<p>Otro párrafo</p>'; // Añade conservando lo anterior
+}
+function leer() {
+    alert(resultado.innerHTML); // Lee el HTML interior
+}
+</script></body></html>

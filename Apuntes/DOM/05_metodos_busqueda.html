@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Búsquedas DOM</title></head>
+<body>
+<h1 id="titulo">Título inicial</h1>
+<p class="aviso">Primer aviso</p><p class="aviso">Segundo aviso</p><p>Normal</p>
+<input type="radio" name="color" value="rojo">
+<input type="radio" name="color" value="azul">
+<script>
+// getElementById: devuelve un único elemento.
+document.getElementById('titulo').innerHTML = 'Título modificado';
+
+// getElementsByName: colección de elementos con ese name.
+const radios = document.getElementsByName('color');
+for (let i = 0; i < radios.length; i++) console.log(radios[i].value);
+
+// getElementsByTagName: busca por etiqueta.
+const parrafos = document.getElementsByTagName('p');
+for (let i = 0; i < parrafos.length; i++) console.log(parrafos[i].innerHTML);
+
+// getElementsByClassName: busca por clase, sin punto.
+const avisos = document.getElementsByClassName('aviso');
+for (let i = 0; i < avisos.length; i++) avisos[i].style.color = 'red';
+</script></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Atributos</title></head>
+<body>
+<img id="foto" src="foto1.jpg" alt="Foto inicial" title="Descripción">
+<button onclick="leer()">Leer</button><button onclick="cambiar()">Cambiar</button>
+<button onclick="quitar()">Quitar title</button><button onclick="comprobar()">Comprobar alt</button>
+<p id="resultado"></p>
+<script>
+const foto = document.getElementById('foto');
+const resultado = document.getElementById('resultado');
+function leer() {
+    resultado.innerHTML = foto.getAttribute('src'); // Leer
+}
+function cambiar() {
+    foto.setAttribute('src', 'foto2.jpg'); // Crear/modificar
+    foto.setAttribute('alt', 'Segunda foto');
+    resultado.innerHTML = 'Atributos modificados';
+}
+function quitar() {
+    foto.removeAttribute('title'); // Eliminar
+    resultado.innerHTML = 'title eliminado';
+}
+function comprobar() {
+    resultado.innerHTML = foto.hasAttribute('alt') ? 'Tiene alt' : 'No tiene alt';
+}
+</script></body></html>

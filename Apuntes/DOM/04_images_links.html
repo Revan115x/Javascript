@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>images y links</title></head>
+<body>
+<h1>Imágenes y enlaces</h1>
+<img src="foto1.jpg" alt="Primera foto">
+<img src="foto2.jpg" alt="Segunda foto">
+<a href="https://example.com">Enlace uno</a>
+<a href="https://wikipedia.org">Enlace dos</a>
+<script>
+// document.images: colección de imágenes.
+console.log('Imágenes:', document.images.length);
+for (let i = 0; i < document.images.length; i++) {
+    console.log(document.images[i].src);
+}
+// document.links: colección de enlaces.
+console.log('Enlaces:', document.links.length);
+for (let i = 0; i < document.links.length; i++) {
+    console.log(document.links[i].href);
+}
+</script></body></html>

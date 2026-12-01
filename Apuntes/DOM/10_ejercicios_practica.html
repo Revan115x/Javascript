@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Práctica DOM</title></head>
+<body>
+<h1 id="titulo">Ejercicios DOM</h1>
+<p class="texto">Párrafo uno</p><p class="texto">Párrafo dos</p>
+<div id="salida"></div>
+<script>
+// Intenta resolver cada ejercicio antes de leer la solución.
+
+// 1. Cambiar el h1 usando getElementById().
+document.getElementById('titulo').innerHTML = 'Práctica resuelta';
+
+// 2. Contar párrafos.
+const parrafos = document.getElementsByTagName('p');
+console.log('Número de párrafos: ' + parrafos.length);
+
+// 3. Recorrer los elementos de clase texto.
+const textos = document.getElementsByClassName('texto');
+for (let i = 0; i < textos.length; i++) console.log(textos[i].innerHTML);
+
+// 4. Crear un h2 con texto y añadirlo al div salida.
+const h2 = document.createElement('h2');
+h2.appendChild(document.createTextNode('Creado con DOM'));
+document.getElementById('salida').appendChild(h2);
+
+// 5. Añadir y comprobar un atributo.
+const titulo = document.getElementById('titulo');
+titulo.setAttribute('title', 'Título de práctica');
+console.log(titulo.hasAttribute('title')); // true
+</script></body></html>

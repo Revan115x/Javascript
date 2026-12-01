@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Manipular nodos</title></head>
+<body>
+<ul id="lista"><li>Uno</li><li>Dos</li><li>Tres</li></ul>
+<button onclick="insertar()">Insertar antes del primero</button>
+<button onclick="eliminar()">Eliminar primero</button>
+<button onclick="sustituir()">Sustituir primero</button>
+<script>
+const lista = document.getElementById('lista');
+function insertar() {
+    const nuevo = document.createElement('li');
+    nuevo.appendChild(document.createTextNode('Nuevo al principio'));
+    lista.insertBefore(nuevo, lista.firstElementChild);
+}
+function eliminar() {
+    if (lista.firstElementChild != null) {
+        lista.removeChild(lista.firstElementChild);
+    }
+}
+function sustituir() {
+    const nuevo = document.createElement('li');
+    nuevo.appendChild(document.createTextNode('Elemento sustituido'));
+    if (lista.firstElementChild != null) {
+        lista.replaceChild(nuevo, lista.firstElementChild);
+    }
+}
+</script></body></html>

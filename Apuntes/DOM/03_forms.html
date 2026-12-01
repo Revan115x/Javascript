@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Colección forms</title></head>
+<body>
+<form name="formulario">
+<label>Usuario: <input type="text" name="usuario" value="Ana"></label>
+<label>Edad: <input type="number" name="edad" value="20"></label>
+<button type="button" onclick="consultar()">Consultar</button>
+<button type="button" onclick="reiniciar()">Reset</button>
+</form>
+<p id="resultado"></p>
+<script>
+function consultar() {
+    const cantidad = document.forms.length;
+    const formulario = document.forms[0];
+    const usuario = formulario.elements[0].value;
+    const edad = formulario.elements[1].value;
+
+    // Otra forma: buscar por name del formulario y del campo.
+    const usuarioNombre = document.forms['formulario']['usuario'].value;
+
+    document.getElementById('resultado').innerHTML =
+        'Formularios: ' + cantidad + '<br>Usuario: ' + usuario +
+        '<br>Edad: ' + edad + '<br>Por nombre: ' + usuarioNombre;
+}
+function reiniciar() {
+    document.forms['formulario'].reset(); // Recupera valores iniciales
+}
+</script></body></html>

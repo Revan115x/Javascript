@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Recorrer DOM</title></head>
+<body>
+<h1>Árbol DOM</h1>
+<div id="caja">
+    <p>Primer párrafo</p>
+    <p>Segundo párrafo con <b>texto destacado</b></p>
+</div>
+<script>
+const caja = document.getElementById('caja');
+
+// childNodes incluye nodos Elemento y también nodos Texto (espacios/saltos).
+console.log('Todos los hijos:', caja.childNodes);
+console.log('¿Tiene hijos?', caja.hasChildNodes()); // true
+console.log('Primer nodo:', caja.firstChild);
+console.log('Último nodo:', caja.lastChild);
+
+// Recorrer todos los nodos hijos.
+for (let i = 0; i < caja.childNodes.length; i++) {
+    console.log(i, caja.childNodes[i]);
+}
+</script></body></html>

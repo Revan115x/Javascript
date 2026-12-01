@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><title>Crear nodos</title></head>
+<body><h1>Crear e insertar</h1><div id="resultado"></div>
+<script>
+const resultado = document.getElementById('resultado');
+
+// Crear elemento: todavía no aparece en la página.
+const parrafo = document.createElement('p');
+// Crear nodo de texto: tampoco aparece hasta insertarlo.
+const texto = document.createTextNode('Párrafo creado mediante DOM');
+
+// Primero colocamos el texto dentro del párrafo.
+parrafo.appendChild(texto);
+// Después insertamos el párrafo en el documento.
+resultado.appendChild(parrafo);
+</script></body></html>
