@@ -1,56 +1,18 @@
-
-function getCookie(c_name) {
-    let miCookie = document.cookie;
-    let busca = c_name + "=";
-    let esta = miCookie.indexOf(busca);
-
-    if (esta != -1) {
-        let ini = miCookie.indexOf("=", esta) + 1;
-        let fin = miCookie.indexOf(";", esta);
-        let valor;
-
-        if (fin != -1)
-            valor = miCookie.substr(ini, fin - ini);
-        else
-            valor = miCookie.substr(ini);
-
-        return valor;
-    }
-    else
-        return null;
-}
-
-function setCookie(c_name, c_value, caducidad) {
-    if (caducidad != null) {
-        let d = new Date();
-        d.setTime(d.getTime() + caducidad);
-        let expires = "expires=" + d.toGMTString();
-        document.cookie = c_name + "=" + c_value + ";" + expires;
-    }
-    else {
-        document.cookie = c_name + "=" + c_value;
-    }
-}
-
-function delcookie(c_name) {
-    document.cookie =
-        c_name + "=; max-age=0; path=/";
-}
-
 let img = document.getElementById("imagenSpa");
 let horario = document.getElementById("textoHorarios")
+
 function horarioSi(a) {
     img.style.display = "none";
-    horario.style.display = "block"
+    horario.style.display = "block";
 }
 
 function horarioNo(a) {
     img.style.display = "block";
-    horario.style.visibility = "none"
+    horario.style.display = "none";
 }
 
 let sexo = 0;
-let edad = 0;
+let edadInput = document.getElementById("edad");
 
 function comprobar() {
     // Variable para contar los radio buttons seleccionados
@@ -78,7 +40,7 @@ function comprobar() {
         return;
     }
 
-    edad = parseInt(document.getElementById("edad").value);
+    edad = parseInt(edadInput.value);
 
     if (edad == 0) {
         alert("Debes seleccionar una edad");
@@ -131,6 +93,12 @@ function comprobar() {
     } else {
         factura.style.backgroundColor = "#fffafa"
     }
+
+    // correcion
+    // innerHTML = → sustituye todo el contenido que había anteriormente.
+    // innerHTML += → añade contenido al que ya existe, sin borrar lo anterior. 
+    // Para evitarlo, puedes limpiar primero el contenido:
+    // factura.innerHTML = "";
 
     factura.innerHTML += "Servicios"
     factura.innerHTML += "Descuento = " + descuento + "<br>";
