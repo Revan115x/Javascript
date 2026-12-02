@@ -62,10 +62,16 @@ function comprobar() {
 
     if (Alineacion[1].checked) {
         suma = Estetica;
+        categoria = Alineacion[1].parentElement.textContent.trim();
+        servicio = document.getElementById("est").options[document.getElementById("est").selectedIndex].text;
     } else if (Alineacion[0].checked) {
         suma = termal;
+        categoria = Alineacion[0].parentElement.textContent.trim();
+        servicio = "Circuito Termal";
     } else {
         suma = Masajes;
+        categoria = Alineacion[2].parentElement.textContent.trim();
+        servicio = document.getElementById("mas").options[document.getElementById("mas").selectedIndex].text;
     }
 
     // Calcular descuento por edad
@@ -92,6 +98,8 @@ function comprobar() {
 
     factura.innerHTML =
         "Precio inicial: " + suma + " €<br>" +
+        "Categoria: "+ categoria + " <br>" +
+        "Servicio: "+ servicio + " <br>" +
         "Descuento por edad: " + descuento.toFixed(2) + " €<br>" +
         "Vale descuento: " + vale + " €<br>" +
         "Precio final: " + total.toFixed(2) + " €";
