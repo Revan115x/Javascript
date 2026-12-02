@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>new Object</title></head><body><h1>new Object()</h1><script>
+let coche = new Object(); // objeto vacío
+coche.marca = "Ferrari";
+coche.revisiones = 3;
+coche.revisar = function () { this.revisiones++; };
+coche.revisar();
+console.log(coche.marca); // Ferrari
+console.log(coche.revisiones); // 4
+</script></body></html>

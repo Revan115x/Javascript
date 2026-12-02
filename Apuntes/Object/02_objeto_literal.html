@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Objeto literal</title></head><body><h1>Objeto literal</h1><script>
+let alumno = {
+ nombre: "Ana",
+ nota: 7,
+ mostrar: function () { console.log(this.nombre + ": " + this.nota); },
+ subirNota: function () { this.nota++; }
+};
+alumno.mostrar(); // Ana: 7
+alumno.subirNota();
+console.log(alumno.nota); // 8
+</script></body></html>

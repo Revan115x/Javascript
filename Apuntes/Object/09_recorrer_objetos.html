@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Recorrer objetos</title></head><body><h1>Recorrer objetos</h1><script>
+let alumno = { nombre: "Ana", edad: 20, curso: "DAW", nota: 8 };
+console.log("for...in");
+for (let clave in alumno) console.log(clave, alumno[clave]);
+console.log("Object.keys");
+let claves = Object.keys(alumno);
+for (let i = 0; i < claves.length; i++) console.log(claves[i]);
+console.log("Object.values");
+let valores = Object.values(alumno);
+for (let i = 0; i < valores.length; i++) console.log(valores[i]);
+console.log("Object.entries");
+let parejas = Object.entries(alumno);
+for (let i = 0; i < parejas.length; i++) console.log(parejas[i][0], parejas[i][1]);
+</script></body></html>

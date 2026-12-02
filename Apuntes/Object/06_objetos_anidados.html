@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Objetos anidados</title></head><body><h1>Objetos anidados</h1><script>
+function Concesionario(codigo, ciudad, responsable) {
+ this.codigo = codigo; this.ciudad = ciudad; this.responsable = responsable;
+}
+function Coche(marca, concesionario) {
+ this.marca = marca; this.concesionario = concesionario;
+}
+let atocha = new Concesionario("281", "Madrid", "Andrea Rojo");
+let mi_coche = new Coche("Ferrari", atocha);
+console.log(mi_coche.concesionario.responsable); // Andrea Rojo
+</script></body></html>
