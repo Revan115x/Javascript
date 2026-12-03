@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Familiar de Seguros de Salud</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="examen.js" defer></script>
+</head>
+
+<body onload="obligatorios()">
+
+    <header class="cabecera">
+        <div class="marca">
+            <div class="icono">✚</div>
+            <div>
+                <h1>Plan Familiar de Salud</h1>
+                <p>Tu bienestar y el de tu familia, nuestra prioridad</p>
+            </div>
+        </div>
+
+        <img src="mercadona.jpg" alt="Mercadona" class="logo">
+    </header>
+
+    <main class="contenedor">
+
+        <section class="introduccion">
+            <h2>Solicita tu seguro familiar</h2>
+            <p>
+                Mercadona ofrece a sus trabajadores un seguro familiar
+                de amplia cobertura. Rellena tus datos y calcula
+                el importe de tu póliza.
+            </p>
+        </section>
+
+        <form name="miformulario">
+
+            <section class="panel">
+
+                <h3>01. Datos personales</h3>
+
+                <div class="rejilla">
+
+                    <div class="campo">
+                        <label for="idnom">Nombre y Apellidos *</label>
+                        <input type="text" id="idnom" placeholder="Introduce tu nombre y apellidos"  onchange="this.style.background='#FFF'">
+                    </div>
+                    <div class="campo ancho">
+                        <label for="iddir">Dirección</label>
+                        <input type="text" id="iddir" placeholder="Incluye tu código postal">
+                    </div>
+
+                    <div class="campo">
+                        <label for="idtel">Teléfono *</label>
+                        <input type="text" id="idtel" placeholder="Ej. 612345678"  onchange="this.style.background='#FFF'">>
+                        <small>Hasta 2 teléfonos separados por //</small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="iddni">DNI / NIE *</label>
+                        <input type="text" id="iddni" placeholder="Ej. 12345678A"
+                            onchange="this.style.background='#FFF'">
+                    </div>
+
+                    <div class="campo">
+                        <label for="idcod">Código de empleado</label>
+                        <input type="text" id="idcod" placeholder="Ej. 123-ABC.D">
+                    </div>
+
+                    <div class="campo">
+                        <label for="idanio">Año de entrada</label>
+                        <input type="number" id="idanio" placeholder="YYYY" onchange="añoEntrada(this)">
+                        <small>Fecha de incorporación a la empresa</small>
+                        <input type="text" id="idtrienios" readonly>
+                        <small>Trienios en la empresa</small>
+                    </div>
+
+                </div>
+
+                <div class="separador"></div>
+
+                <h3>02. Composición familiar</h3>
+
+                <div class="familia">
+
+                    <label class="check">
+                        <input type="checkbox" id="idpar">
+                        <span>Incluir a mi pareja</span>
+                    </label>
+
+                    <div class="campo hijos">
+                        <label for="idhij">Número de hijos</label>
+                        <select id="idhij">
+                            <option value=0>Ninguno</option>
+                            <option value=1>Uno</option>
+                            <option value=2>Dos</option>
+                            <option value=3>Tres o más</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="separador"></div>
+
+                <h3>03. Selecciona tu seguro</h3>
+
+                <span id="idtip" class="aviso">
+                    Seleccione un tipo de seguro
+                </span>
+
+                <div class="polizas">
+
+                    <label class="poliza">
+                        <input type="radio" name="seguro">
+                        <div class="poliza-contenido">
+                            <strong>BÁSICO</strong>
+                            <span class="precio">50 €</span>
+                            <small>Cobertura esencial</small>
+                        </div>
+                    </label>
+
+                    <label class="poliza">
+                        <input type="radio" name="seguro">
+                        <div class="poliza-contenido">
+                            <strong>MÁS DENTAL</strong>
+                            <span class="precio">60 €</span>
+                            <small>Incluye cobertura dental</small>
+                        </div>
+                    </label>
+
+                    <label class="poliza">
+                        <input type="radio" name="seguro">
+                        <div class="poliza-contenido">
+                            <strong>TODO INCLUIDO</strong>
+                            <span class="precio">75 €</span>
+                            <small>Cobertura completa</small>
+                        </div>
+                    </label>
+
+                </div>
+
+                <div class="acciones">
+                    <input type="button" value="Calcular póliza" class="boton calcular" onclick="comprobar()">
+
+                    <input type="reset" id="idreset" value="Inicializar formulario" class="boton limpiar" onclick="limpiar()">
+                </div>
+
+            </section>
+
+            <section class="resultado">
+                <div class="resultado-icono">€</div>
+                <div>
+                    <h3>Resumen de tu póliza</h3>
+                    <p id="calculos">
+                        Aquí aparecerá el importe de tu seguro
+                        una vez calculado y desglosado.
+                    </p>
+                </div>
+            </section>
+
+        </form>
+
+    </main>
+
+    <footer>
+        Plan Familiar de Seguros de Salud · Información para empleados
+    </footer>
+
+</body>
+
+</html>
