@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de usuarios</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="usuarios.js" defer></script>
+</head>
+<body onload="listarUsuarios()">
+
+    <header>
+        <h1>Gestión de usuarios</h1>
+        <p>Administración de cuentas y conexiones</p>
+    </header>
+
+    <main>
+
+        <!-- ALTA DE USUARIO -->
+        <section>
+            <h2>Alta de usuario</h2>
+
+            <form id="formAlta">
+                <label for="usuario">Nombre de usuario</label>
+                <input type="text" id="usuario" placeholder="Introduce un usuario">
+
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" placeholder="Mínimo 6 caracteres">
+
+                <button type="button" onclick="altaUsuario()">Crear usuario</button>
+            </form>
+        </section>
+
+        <!-- BAJA DE USUARIO -->
+        <section>
+            <h2>Baja de usuario</h2>
+
+            <form id="formBaja">
+                <label for="usuarioBaja">Nombre de usuario</label>
+                <input type="text" id="usuarioBaja" placeholder="Usuario que deseas eliminar">
+
+                <button type="button" onclick="BajaUsuario()" class="btn-eliminar">Eliminar usuario</button>
+            </form>
+        </section>
+
+        <!-- CONECTAR Y DESCONECTAR -->
+        <section>
+            <h2>Gestión de conexión</h2>
+
+            <form id="formConexion">
+                <label for="usuarioConexion">Nombre de usuario</label>
+                <input type="text" id="usuarioConexion" placeholder="Introduce un usuario">
+
+                <div class="botones">
+                    <button type="button" onclick="conectarUsuario()" id="btnConectar">Conectar</button>
+                    <button type="button" onclick="desconectarUsuario()" id="btnDesconectar" class="btn-desconectar">Desconectar</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- LISTADO DE USUARIOS -->
+        <section class="listado">
+            <h2>Usuarios registrados</h2>
+
+            <button type="button" onclick="listarUsuarios()" id="btnListar">Mostrar usuarios</button>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Contraseña</th>
+                            <th>Estado</th>
+                            <th>Última conexión</th>
+                            <th>Tiempo total</th>
+                            <th>N.º accesos</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaUsuarios">
+                        <!-- Aquí se mostrarán los usuarios -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
