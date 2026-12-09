@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión de Alumnos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: white;
+            min-height: 100vh;
+            padding: 40px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: black;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, .15);
+        }
+
+        #datos {
+            font-family: Consolas, monospace;
+            background: #2d3748;
+            color: #90cdf4;
+            line-height: 1.8;
+            overflow: auto;
+        }
+
+        #opciones {
+            display: grid;
+            gap: 12px;
+        }
+
+        #opciones p {
+            background: #2c3d63;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .3s;
+            font-weight: 500;
+        }
+
+        #opciones p:hover {
+            background: #4338ca;
+            transform: translateX(5px);
+        }
+
+        #resultado {
+            min-height: 150px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .titulo-seccion {
+            margin-bottom: 15px;
+            color: #4f46e5;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        @media (max-width:768px) {
+            body {
+                padding: 20px;
+            }
+
+            #opciones p {
+                font-size: .95rem;
+            }
+        }
+    </style>
+    <script src="extra.js" ></script>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>📚 Gestión de Alumnos</h1>
+
+        <div id="datos" class="card">
+
+            <div class="titulo-seccion">Array de datos</div>
+
+        </div>
+
+        <div id="opciones" class="card">
+
+            <div class="titulo-seccion">Operaciones</div>
+
+            <p onclick="f1()">👥 Mostrar todos los alumnos</p>
+            <p onclick="f2()">📊 Mostrar nombre y nota</p>
+            <p onclick="f3()">🔢 Utilizar el índice</p>
+            <p onclick="f4()">📝 Array con los nombres de los alumnos</p>
+            <p onclick="f5()">⬆️ Array con las notas incrementadas en un punto</p>
+            <p onclick="f6()">✅ Nuevo array con nombre y aprobado/suspenso</p>
+            <p onclick="f7()">👥 Obtener los alumnos aprobados</p>
+            <p onclick="f8()">⬆️ Alumnos con una nota entre 6 y 9</p>
+            <p onclick="f9()">🔍 Buscar alumno que se llama </p>
+            <p onclick="f10()">🔍 Buscar el primer alumno que ha suspendido </p>
+            <p onclick="f11()">📝 Calcular la suma de todas las notas </p>
+            <p onclick="f12()">🧮 Mostrar la nota media de la clase </p>
+            <p onclick="f13()">#️⃣ Contabilizar cuántos alumnos han aprobado </p>
+        </div>
+
+        <div class="card">
+
+            <div class="titulo-seccion">Resultado</div>
+
+            <div id="resultado">
+                Seleccione una opción para ver el resultado...
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
